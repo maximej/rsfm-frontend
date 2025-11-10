@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Russian Shadow Fleet Mapper</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="header">
+        <h1>Russian Shadow Fleet Mapper</h1>
+        <p>Real-time tracking of vessels targeted by European sanctions</p>
+    </div>
+
+    <div class="controls">
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="sanctioned-total">0</div>
+                <div class="stat-label">Sanctioned Vessels</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="russian-detected">0</div>
+                <div class="stat-label">Russian Detected</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="mmsi-available">0</div>
+                <div class="stat-label">Live Tracked</div>
+            </div>
+        </div>
+
+        <div class="controls-right">
+            <div class="connection-indicator">
+                <div class="status-dot" id="status-dot"></div>
+                <span id="connection-status">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <!-- Legal Disclaimer Modal -->
+    <div id="disclaimer-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Legal Disclaimer</h2>
+            <p id="disclaimer-text">Vessel data sourced from public EU sanctions lists. MMSI numbers from publicly
+                broadcast AIS signals. Data accuracy not guaranteed - verify independently. For maritime safety and
+                regulatory compliance only. Not for navigation or commercial decisions.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-left">
+            <button onclick="showDisclaimer()" class="disclaimer-btn">Legal Information</button>
+            <button onclick="downloadCSV()" class="disclaimer-btn">Download CSV</button>
+        </div>
+        <span class="last-update">Data loaded: <span id="last-update">Never</span></span>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="config.js"></script>
+    <script src="app-static.js"></script>
+</body>
+
+</html>
